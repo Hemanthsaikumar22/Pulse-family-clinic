@@ -30,7 +30,6 @@ export function ServicesAndFeatureSection({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Masked line entrance
         gsap.from(".feature-reveal-line", {
           y: "105%",
           duration: 0.9,
@@ -43,7 +42,6 @@ export function ServicesAndFeatureSection({
           },
         });
 
-        // Progressive kinetic luminance scrub during scrolling
         gsap.fromTo(
           ".philosophy-kinetic-word",
           { opacity: 0.35 },
@@ -60,7 +58,6 @@ export function ServicesAndFeatureSection({
           }
         );
 
-        // Subtle horizontal kinetic drift on philosophy headline container
         gsap.fromTo(
           ".philosophy-drift",
           { x: 18 },
@@ -83,12 +80,11 @@ export function ServicesAndFeatureSection({
 
   return (
     <>
-      {/* 5. SERVICES SECTION */}
+      {/* MEDICAL SERVICES SECTION */}
       <section
         id="services"
-        className="relative overflow-hidden bg-brand-light/65 py-20 sm:py-28 border-t border-brand-border"
+        className="relative overflow-hidden bg-brand-light py-20 sm:py-28 border-t border-brand-border"
       >
-        {/* Subtle ambient architectural background movement */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <motion.div
             className="absolute -top-32 -left-24 h-96 w-96 rounded-full border border-brand-primary/15"
@@ -137,7 +133,7 @@ export function ServicesAndFeatureSection({
               transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.1 }}
               className="max-w-sm text-sm leading-relaxed text-brand-muted"
             >
-              Select any service below to request an appointment or enquire with our clinic desk.
+              Select any service below to enquire or prepare a WhatsApp appointment request.
             </motion.p>
           </div>
 
@@ -160,12 +156,11 @@ export function ServicesAndFeatureSection({
                     duration: 0.5,
                     delay: prefersReducedMotion ? 0 : (index % 4) * 0.07,
                   }}
-                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-brand-border bg-white p-6 text-left transition-colors duration-300 hover:border-brand-primary/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                  whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-brand-border bg-white p-6 text-left transition-colors duration-300 hover:border-brand-primary/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                 >
-                  {/* Subtle top hairline accent on hover */}
                   <span
-                    className={`pointer-events-none absolute inset-x-6 top-0 h-[2px] rounded-full bg-brand-primary transition-all duration-300 ${
+                    className={`pointer-events-none absolute inset-x-5 top-0 h-[2px] rounded-full bg-brand-primary transition-all duration-300 ${
                       isHovered ? "opacity-100 scale-x-100" : "opacity-0 scale-x-50"
                     }`}
                     aria-hidden="true"
@@ -173,14 +168,14 @@ export function ServicesAndFeatureSection({
 
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light border border-brand-border transition-colors duration-300 group-hover:bg-brand-primary/10 group-hover:border-brand-primary/35">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-light border border-brand-border transition-colors duration-300 group-hover:bg-brand-primary/10 group-hover:border-brand-primary/35">
                         <ServiceIcon
                           id={service.id}
                           className="h-7 w-7"
                           isHovered={isHovered}
                         />
                       </div>
-                      <span className="rounded-full bg-brand-light px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-secondary/80 transition-colors group-hover:bg-brand-primary/10 group-hover:text-brand-secondary">
+                      <span className="rounded-md bg-brand-light px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-secondary/80 transition-colors group-hover:bg-brand-primary/10 group-hover:text-brand-secondary">
                         {service.tag}
                       </span>
                     </div>
@@ -196,7 +191,7 @@ export function ServicesAndFeatureSection({
 
                   <div className="mt-6 flex items-center justify-between border-t border-brand-border/70 pt-4 text-xs font-semibold text-brand-secondary">
                     <span className="group-hover:text-brand-primary transition-colors">
-                      Book this service
+                      Enquire for this service
                     </span>
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-light text-brand-secondary transition-all duration-300 group-hover:bg-brand-primary group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -209,13 +204,12 @@ export function ServicesAndFeatureSection({
         </div>
       </section>
 
-      {/* 6. PHILOSOPHY / FEATURE GRAPHIC SECTION */}
+      {/* PHILOSOPHY / FEATURE GRAPHIC SECTION */}
       <section
         ref={featureRef}
         aria-label="Clinic Purpose Statement"
         className="relative overflow-hidden bg-brand-secondary py-24 sm:py-32 text-white"
       >
-        {/* Subtle counter-rotating circular motion graphics */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <motion.svg
             viewBox="0 0 800 800"

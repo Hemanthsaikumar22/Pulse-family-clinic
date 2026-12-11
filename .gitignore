@@ -4,3 +4,7 @@ node_modules/
 
 # Next.js build files
 .next/
+
+# TypeScript incremental cache & macOS metadata
+*.tsbuildinfo
+.DS_Store

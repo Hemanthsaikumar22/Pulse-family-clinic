@@ -13,7 +13,8 @@ interface HeroSectionProps {
   onBookClick: () => void;
 }
 
-const HEADLINE_WORDS = ["Care", "That", "Moves", "With", "You."];
+const LEAD_WORDS = ["Care", "That", "Moves", "With"];
+const ACCENT_CHARS = ["Y", "o", "u", "."];
 
 export function HeroSection({ onBookClick }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,20 +40,21 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
             },
           });
         }
-        if (imageInnerRef.current && sectionRef.current) {
+        if (imageInnerRef.current) {
           gsap.fromTo(
             imageInnerRef.current,
             { scale: 1.07 },
             {
               scale: 1,
-              duration: 1.25,
+              duration: 1.2,
+              delay: 0.35,
               ease: "power3.out",
             }
           );
         }
         if (badgeRef.current && sectionRef.current) {
           gsap.to(badgeRef.current, {
-            yPercent: -10,
+            yPercent: -9,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -79,13 +81,42 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
+      className="relative overflow-hidden bg-brand-light pt-24 pb-16 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28"
     >
-      {/* Subtle architectural surface wash & custom animated vector graphics */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[85%] bg-gradient-to-b from-brand-light/75 via-brand-light/25 to-transparent"
+      {/* 1. Background appears smoothly + custom geometric medical graphics */}
+      <motion.div
+        initial={prefersReducedMotion ? undefined : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.65, ease: "easeOut" }}
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-light via-white/70 to-white"
         aria-hidden="true"
       />
+
+      {/* Slowly moving curved architectural line */}
+      <div className="pointer-events-none absolute inset-x-0 top-16 overflow-hidden opacity-45" aria-hidden="true">
+        <motion.svg
+          viewBox="0 0 1440 220"
+          fill="none"
+          className="w-full min-w-[960px]"
+          animate={prefersReducedMotion ? undefined : { x: [-18, 18, -18] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <path
+            d="M-60 150 C 320 40, 680 210, 1080 95 C 1260 42, 1380 80, 1500 50"
+            stroke="#00B2C6"
+            strokeOpacity="0.24"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M-60 175 C 340 70, 720 225, 1120 120 C 1290 74, 1390 108, 1500 84"
+            stroke="#214184"
+            strokeOpacity="0.12"
+            strokeWidth="1"
+            strokeDasharray="5 7"
+          />
+        </motion.svg>
+      </div>
+
       <HeroMedicalGraphics />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -93,28 +124,26 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
           {/* Left Editorial Column */}
           <div className="lg:col-span-6">
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1] }}
+              transition={{ duration: 0.45, delay: 0.08 }}
               className="inline-flex items-center gap-2.5 rounded-full border border-brand-border bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-secondary backdrop-blur-sm"
             >
               <span className="h-2 w-2 rounded-full bg-brand-primary" aria-hidden="true" />
               <span>Manikonda · Hyderabad</span>
             </motion.div>
 
-            {/* Staggered Masked Editorial Headline */}
-            <h1 className="mt-6 font-heading text-4xl font-extrabold tracking-editorial text-brand-secondary sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem] leading-[1.03]">
-              {HEADLINE_WORDS.map((word, index) => (
+            {/* 2. Word-by-word reveal + character-level animation on "You." */}
+            <h1 className="mt-6 font-heading text-4xl font-extrabold tracking-editorial text-brand-secondary sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem] leading-[1.04]">
+              {LEAD_WORDS.map((word, index) => (
                 <span key={word} className="inline-block overflow-hidden mr-[0.26em] pb-1">
                   <motion.span
-                    className={`inline-block ${
-                      word === "You." ? "text-brand-primary" : ""
-                    }`}
-                    initial={prefersReducedMotion ? undefined : { y: "110%", opacity: 0 }}
+                    className="inline-block"
+                    initial={prefersReducedMotion ? undefined : { y: "112%", opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
-                      duration: 0.72,
-                      delay: prefersReducedMotion ? 0 : 0.07 * index,
+                      duration: 0.68,
+                      delay: prefersReducedMotion ? 0 : 0.12 + 0.075 * index,
                       ease: [0.19, 1, 0.22, 1],
                     }}
                   >
@@ -122,23 +151,41 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                   </motion.span>
                 </span>
               ))}
+              <span className="inline-flex overflow-hidden pb-1 text-brand-primary" aria-label="You.">
+                {ACCENT_CHARS.map((char, cIdx) => (
+                  <motion.span
+                    key={`${char}-${cIdx}`}
+                    className="inline-block"
+                    initial={prefersReducedMotion ? undefined : { y: "115%", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.58,
+                      delay: prefersReducedMotion ? 0 : 0.44 + 0.045 * cIdx,
+                      ease: [0.19, 1, 0.22, 1],
+                    }}
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
             </h1>
 
+            {/* 3. Description fades in */}
             <motion.p
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: prefersReducedMotion ? 0 : 0.36, ease: [0.19, 1, 0.22, 1] }}
+              transition={{ duration: 0.65, delay: prefersReducedMotion ? 0 : 0.54, ease: [0.19, 1, 0.22, 1] }}
               className="mt-6 max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg"
             >
               Your trusted neighbourhood healthcare destination for consultations, diagnostics,
               nursing and everyday medical needs.
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* 4. CTA buttons appear with slight upward motion */}
             <motion.div
               initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: prefersReducedMotion ? 0 : 0.45, ease: [0.19, 1, 0.22, 1] }}
+              transition={{ duration: 0.6, delay: prefersReducedMotion ? 0 : 0.64, ease: [0.19, 1, 0.22, 1] }}
               className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
             >
               <motion.button
@@ -166,15 +213,15 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
               </motion.button>
             </motion.div>
 
-            {/* Animated ECG Signature Divider */}
+            {/* Calibrated ECG Signature Strip */}
             <motion.div
               initial={prefersReducedMotion ? undefined : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: prefersReducedMotion ? 0 : 0.56 }}
+              transition={{ duration: 0.7, delay: prefersReducedMotion ? 0 : 0.74 }}
               className="mt-10 border-t border-brand-border pt-6"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-4 text-xs text-brand-muted">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-brand-muted">
                   <span className="inline-flex items-center gap-1.5 font-medium text-brand-text">
                     <Clock className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
                     {CLINIC_INFO.timings.days}, {CLINIC_INFO.timings.hours}
@@ -190,17 +237,21 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
             </motion.div>
           </div>
 
-          {/* Right Editorial Photography Column with Parallax */}
+          {/* 5. Doctor/clinic imagery reveals with smooth clipping animation */}
           <div className="lg:col-span-6">
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, clipPath: "inset(4% 4% 4% 4% round 2rem)" }}
-              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 2rem)" }}
-              transition={{ duration: 0.85, delay: 0.16, ease: [0.19, 1, 0.22, 1] }}
+              initial={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: 0.5, clipPath: "inset(8% 0% 8% 0% round 1.25rem)" }
+              }
+              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 1.25rem)" }}
+              transition={{ duration: 0.95, delay: 0.34, ease: [0.19, 1, 0.22, 1] }}
               className="relative"
             >
               <div
                 ref={imageWrapRef}
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-4xl border border-brand-border bg-brand-light"
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand-border bg-white"
               >
                 <div ref={imageInnerRef} className="relative h-full w-full">
                   <Image
@@ -209,7 +260,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
                 <div
@@ -218,13 +269,13 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                 />
               </div>
 
-              {/* Minimal Floating Attending Physician Card */}
+              {/* Minimal Attending Physician Card */}
               <motion.div
                 ref={badgeRef}
-                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.52, ease: [0.19, 1, 0.22, 1] }}
-                className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-6 rounded-2xl border border-brand-border bg-white/95 px-5 py-4 backdrop-blur-md max-w-xs"
+                transition={{ duration: 0.65, delay: 0.68, ease: [0.19, 1, 0.22, 1] }}
+                className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-6 rounded-xl border border-brand-border bg-white/95 px-5 py-4 backdrop-blur-md max-w-xs"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div>
@@ -238,7 +289,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                       {CLINIC_INFO.doctor.qualification}
                     </p>
                   </div>
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-light text-brand-primary">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M3 12H7L9.5 6L13 18L15.5 10L17.5 12H21"

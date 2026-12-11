@@ -26,7 +26,7 @@ function WhyIllustration({
     case "patient-centred":
       return (
         <svg viewBox="0 0 40 40" fill="none" className="h-9 w-9" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" stroke="#DDF0F4" strokeWidth="1.2" />
+          <circle cx="20" cy="20" r="18" stroke="#D9ECF2" strokeWidth="1.2" />
           <path
             d="M20 30C20 30 10 24 10 16.5C10 13.4624 12.4624 11 15.5 11C17.38 11 19.04 11.94 20 13.38C20.96 11.94 22.62 11 24.5 11C27.5376 11 30 13.4624 30 16.5C30 24 20 30 20 30Z"
             stroke="#214184"
@@ -48,7 +48,7 @@ function WhyIllustration({
     case "convenient-healthcare":
       return (
         <svg viewBox="0 0 40 40" fill="none" className="h-9 w-9" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" stroke="#DDF0F4" strokeWidth="1.2" />
+          <circle cx="20" cy="20" r="18" stroke="#D9ECF2" strokeWidth="1.2" />
           <circle cx="20" cy="20" r="10.5" stroke="#214184" strokeWidth="1.75" />
           <motion.path
             d="M20 14V20L24.2 22.5"
@@ -65,14 +65,14 @@ function WhyIllustration({
     case "comprehensive-services":
       return (
         <svg viewBox="0 0 40 40" fill="none" className="h-9 w-9" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" stroke="#DDF0F4" strokeWidth="1.2" />
-          <rect x="10.5" y="10.5" width="8" height="8" rx="2.2" stroke="#214184" strokeWidth="1.75" />
+          <circle cx="20" cy="20" r="18" stroke="#D9ECF2" strokeWidth="1.2" />
+          <rect x="10.5" y="10.5" width="8" height="8" rx="2" stroke="#214184" strokeWidth="1.75" />
           <motion.rect
             x="21.5"
             y="10.5"
             width="8"
             height="8"
-            rx="2.2"
+            rx="2"
             stroke="#00B2C6"
             strokeWidth="1.75"
             animate={active ? { x: 1, y: -1 } : { x: 0, y: 0 }}
@@ -83,20 +83,20 @@ function WhyIllustration({
             y="21.5"
             width="8"
             height="8"
-            rx="2.2"
+            rx="2"
             stroke="#00B2C6"
             strokeWidth="1.75"
             animate={active ? { x: -1, y: 1 } : { x: 0, y: 0 }}
             transition={{ duration: 0.25 }}
           />
-          <rect x="21.5" y="21.5" width="8" height="8" rx="2.2" stroke="#214184" strokeWidth="1.75" />
+          <rect x="21.5" y="21.5" width="8" height="8" rx="2" stroke="#214184" strokeWidth="1.75" />
         </svg>
       );
     case "dedicated-support":
     default:
       return (
         <svg viewBox="0 0 40 40" fill="none" className="h-9 w-9" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" stroke="#DDF0F4" strokeWidth="1.2" />
+          <circle cx="20" cy="20" r="18" stroke="#D9ECF2" strokeWidth="1.2" />
           <circle cx="20" cy="20" r="10.5" stroke="#214184" strokeWidth="1.75" />
           <motion.path
             d="M20 15V25M15 20H25"
@@ -117,6 +117,7 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const portraitInnerRef = useRef<HTMLDivElement>(null);
   const whyRef = useRef<HTMLElement>(null);
+  const connectingLineRef = useRef<SVGLineElement>(null);
   const [hoveredWhy, setHoveredWhy] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -128,9 +129,9 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
         if (portraitWrapRef.current && doctorRef.current) {
           gsap.fromTo(
             portraitWrapRef.current,
-            { clipPath: "inset(8% 0% 8% 0% round 2rem)", opacity: 0.85 },
+            { clipPath: "inset(8% 0% 8% 0% round 1.25rem)", opacity: 0.85 },
             {
-              clipPath: "inset(0% 0% 0% 0% round 2rem)",
+              clipPath: "inset(0% 0% 0% 0% round 1.25rem)",
               opacity: 1,
               duration: 1.05,
               ease: "power3.out",
@@ -172,6 +173,22 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
               once: true,
             },
           });
+          if (connectingLineRef.current) {
+            gsap.fromTo(
+              connectingLineRef.current,
+              { strokeDashoffset: 1200 },
+              {
+                strokeDashoffset: 0,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: whyRef.current,
+                  start: "top 75%",
+                  once: true,
+                },
+              }
+            );
+          }
         }
       });
     });
@@ -181,14 +198,13 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
 
   return (
     <>
-      {/* 7. OUR DOCTOR */}
+      {/* OUR DOCTOR */}
       <section id="doctor" ref={doctorRef} className="relative overflow-hidden bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Editorial Portrait Composition */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Architectural ring offset behind portrait */}
                 <motion.svg
                   viewBox="0 0 240 240"
                   fill="none"
@@ -211,7 +227,7 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
 
                 <div
                   ref={portraitWrapRef}
-                  className="relative z-10 aspect-[3/4] w-full overflow-hidden rounded-4xl border border-brand-border bg-brand-light"
+                  className="group relative z-10 aspect-[3/4] w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-light"
                 >
                   <div ref={portraitInnerRef} className="relative h-full w-full">
                     <Image
@@ -238,7 +254,7 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
                     y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
                     opacity: { duration: 0.6 },
                   }}
-                  className="relative z-20 -mt-10 mx-4 sm:mx-5 rounded-2xl border border-brand-border bg-white/95 px-5 py-4 backdrop-blur-md"
+                  className="relative z-20 -mt-10 mx-4 sm:mx-5 rounded-xl border border-brand-border bg-white/95 px-5 py-4 backdrop-blur-md"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div>
@@ -249,7 +265,7 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
                         {CLINIC_INFO.doctor.qualification}
                       </p>
                     </div>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-border bg-brand-light text-brand-secondary">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-brand-border bg-brand-light text-brand-secondary">
                       <Award className="h-5 w-5 text-brand-primary" aria-hidden="true" />
                     </span>
                   </div>
@@ -315,7 +331,7 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.22 }}
-                className="mt-8 rounded-3xl border border-brand-border bg-brand-light/70 p-6 max-w-2xl"
+                className="mt-8 rounded-xl border border-brand-border bg-brand-light p-6 max-w-2xl"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                   <div className="flex items-start gap-3">
@@ -360,8 +376,8 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
         </div>
       </section>
 
-      {/* 8. WHY CHOOSE US */}
-      <section ref={whyRef} className="border-t border-brand-border bg-brand-light/55 py-20 sm:py-24">
+      {/* WHY CHOOSE US WITH ANIMATED CONNECTING LINE */}
+      <section ref={whyRef} className="border-t border-brand-border bg-brand-light py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <motion.div
@@ -377,45 +393,76 @@ export function DoctorAndWhySection({ onBookClick }: DoctorAndWhySectionProps) {
                   Why Choose Us
                 </p>
               </div>
-              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-editorial text-brand-secondary sm:text-4xl">
+              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-editorial text-brand-secondary sm:text-4xl lg:text-[2.75rem]">
                 Thoughtful Care, Built Around Your Day.
               </h2>
             </motion.div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE_US.map((card, idx) => {
-              const isHovered = hoveredWhy === card.id;
-              return (
-                <motion.div
-                  key={card.id}
-                  onMouseEnter={() => setHoveredWhy(card.id)}
-                  onMouseLeave={() => setHoveredWhy(null)}
-                  whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                  className="why-card-item group relative flex flex-col justify-between rounded-3xl border border-brand-border bg-white p-7 transition-colors duration-300 hover:border-brand-primary/60"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-light border border-brand-border transition-colors group-hover:border-brand-primary/35">
-                        <WhyIllustration id={card.id} hovered={isHovered} />
+          <div className="relative mt-12">
+            {/* Desktop Animated Connecting Trace */}
+            <svg
+              className="pointer-events-none hidden lg:block absolute top-14 inset-x-10 h-4 w-[calc(100%-5rem)] z-0"
+              viewBox="0 0 1200 16"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <line
+                x1="0"
+                y1="8"
+                x2="1200"
+                y2="8"
+                stroke="#D9ECF2"
+                strokeWidth="1.5"
+              />
+              <line
+                ref={connectingLineRef}
+                x1="0"
+                y1="8"
+                x2="1200"
+                y2="8"
+                stroke="#00B2C6"
+                strokeOpacity="0.55"
+                strokeWidth="2"
+                strokeDasharray="1200"
+              />
+            </svg>
+
+            <div className="relative z-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY_CHOOSE_US.map((card, idx) => {
+                const isHovered = hoveredWhy === card.id;
+                return (
+                  <motion.div
+                    key={card.id}
+                    onMouseEnter={() => setHoveredWhy(card.id)}
+                    onMouseLeave={() => setHoveredWhy(null)}
+                    whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                    className="why-card-item group relative flex flex-col justify-between rounded-xl border border-brand-border bg-white p-7 transition-colors duration-300 hover:border-brand-primary/60"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-light border border-brand-border transition-colors group-hover:border-brand-primary/35">
+                          <WhyIllustration id={card.id} hovered={isHovered} />
+                        </div>
+                        <span className="font-heading text-xs font-bold tracking-[0.16em] text-brand-muted/60 group-hover:text-brand-primary transition-colors">
+                          0{idx + 1}
+                        </span>
                       </div>
-                      <span className="font-heading text-xs font-bold tracking-[0.16em] text-brand-muted/60 group-hover:text-brand-primary transition-colors">
-                        0{idx + 1}
-                      </span>
+
+                      <h3 className="mt-6 font-heading text-lg font-bold text-brand-secondary">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-brand-muted">
+                        {card.description}
+                      </p>
                     </div>
 
-                    <h3 className="mt-6 font-heading text-lg font-bold text-brand-secondary">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-brand-muted">
-                      {card.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 h-0.5 w-8 rounded-full bg-brand-border transition-all duration-300 group-hover:w-16 group-hover:bg-brand-primary" />
-                </motion.div>
-              );
-            })}
+                    <div className="mt-6 h-0.5 w-8 rounded-full bg-brand-border transition-all duration-300 group-hover:w-16 group-hover:bg-brand-primary" />
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

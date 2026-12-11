@@ -54,7 +54,7 @@ export function AppointmentModal({
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-brand-border bg-white p-6 sm:p-8 shadow-xl"
+            className="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-brand-border bg-white p-6 sm:p-8 shadow-xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-brand-border pb-4 mb-5">
               <div>

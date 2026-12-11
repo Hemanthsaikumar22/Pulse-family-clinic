@@ -6,13 +6,12 @@
   --brand-primary: #00B2C6;
   --brand-secondary: #214184;
   --brand-bg: #FFFFFF;
-  --brand-light: #F1FAFC;
-  --brand-text: #202B38;
+  --brand-light: #F5FAFC;
+  --brand-text: #172B4D;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -25,11 +24,11 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 ::selection {
-  background-color: rgba(0, 178, 198, 0.18);
+  background-color: rgba(0, 178, 198, 0.16);
   color: #214184;
 }
 
@@ -44,8 +43,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Subtle architectural dot grid for editorial depth without clutter */
 .bg-clinic-grid {
-  background-image: radial-gradient(rgba(33, 65, 132, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(33, 65, 132, 0.075) 1px, transparent 1px);
   background-size: 28px 28px;
 }

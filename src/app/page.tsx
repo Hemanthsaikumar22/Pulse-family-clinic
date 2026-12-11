@@ -6,8 +6,10 @@ import { HeroSection } from "@/components/HeroSection";
 import { TrustAndAboutSection } from "@/components/TrustAndAboutSection";
 import { ServicesAndFeatureSection } from "@/components/ServicesAndFeatureSection";
 import { DoctorAndWhySection } from "@/components/DoctorAndWhySection";
+import { PatientFeedbackSection } from "@/components/PatientFeedbackSection";
 import { TimingsLocationFooter } from "@/components/TimingsLocationFooter";
 import { AppointmentModal } from "@/components/AppointmentModal";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -27,8 +29,11 @@ export default function HomePage() {
         <TrustAndAboutSection />
         <ServicesAndFeatureSection onSelectService={(service) => openBooking(service)} />
         <DoctorAndWhySection onBookClick={() => openBooking("Doctor Consultation")} />
+        <PatientFeedbackSection />
         <TimingsLocationFooter onBookClick={() => openBooking("Doctor Consultation")} />
       </main>
+
+      <MobileStickyCta onBookClick={() => openBooking("Doctor Consultation")} />
 
       <AppointmentModal
         isOpen={modalOpen}

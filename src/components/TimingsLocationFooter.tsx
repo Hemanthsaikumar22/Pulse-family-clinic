@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Clock,
   ArrowUpRight,
+  MapPin,
 } from "lucide-react";
 import { CLINIC_INFO, NAV_LINKS, SERVICES } from "@/data/clinic";
 import {
@@ -59,10 +60,10 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
 
   return (
     <>
-      {/* 9. CLINIC TIMINGS */}
-      <section className="bg-white py-20 sm:py-24 border-t border-brand-border">
+      {/* CLINIC TIMINGS */}
+      <section className="bg-brand-light py-20 sm:py-24 border-t border-brand-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-4xl border border-brand-border bg-brand-light/70 p-8 sm:p-12 lg:p-16">
+          <div className="rounded-2xl border border-brand-border bg-white p-8 sm:p-12 lg:p-14">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <PrecisionClockGraphic />
@@ -89,7 +90,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <motion.div
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                    className="rounded-2xl border border-brand-border bg-white p-6 transition-colors hover:border-brand-primary/50"
+                    className="rounded-xl border border-brand-border bg-brand-light p-6 transition-colors hover:border-brand-primary/50"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
                       Working Days
@@ -104,7 +105,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
 
                   <motion.div
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                    className="rounded-2xl border border-brand-border bg-white p-6 transition-colors hover:border-brand-primary/50"
+                    className="rounded-xl border border-brand-border bg-brand-light p-6 transition-colors hover:border-brand-primary/50"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
                       Clinic Hours
@@ -144,7 +145,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
         </div>
       </section>
 
-      {/* 10. LOCATION AND CONTACT */}
+      {/* LOCATION, CONTACT & APPOINTMENT BOOKING */}
       <section id="contact" className="bg-white py-20 sm:py-28 border-t border-brand-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -158,16 +159,17 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
               <div className="inline-flex items-center gap-3">
                 <span className="h-px w-8 bg-brand-primary" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
-                  Location &amp; Contact
+                  Appointment &amp; Location
                 </p>
               </div>
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-editorial text-brand-secondary sm:text-4xl lg:text-[2.75rem] leading-[1.1]">
-                Visit Pulse Family Clinic in Manikonda.
+                Visit or Enquire in Manikonda.
               </h2>
             </motion.div>
 
             <p className="max-w-xs text-sm text-brand-muted">
-              Easy neighbourhood access on Ramalayam Road, Panchavati Colony.
+              Plot No. 48, Ramalayam Road, Panchavati Colony · {CLINIC_INFO.timings.days},{" "}
+              {CLINIC_INFO.timings.hours}.
             </p>
           </div>
 
@@ -179,7 +181,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.55 }}
-                className="rounded-3xl border border-brand-border bg-brand-light/60 p-7 sm:p-8"
+                className="rounded-xl border border-brand-border bg-brand-light p-7 sm:p-8"
               >
                 <div className="flex items-start gap-4">
                   <LocationBeaconGraphic />
@@ -199,12 +201,12 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
 
                 <div className="mt-6 flex items-center justify-between gap-3 border-t border-brand-border pt-6">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-brand-border text-brand-primary">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white border border-brand-border text-brand-primary">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-muted">
-                        Clinic Desk
+                        Clinic Phone
                       </p>
                       <a
                         href={CLINIC_INFO.phoneHref}
@@ -214,12 +216,11 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
                       </a>
                     </div>
                   </div>
-                  <span className="hidden sm:inline-block rounded-full border border-brand-border bg-white px-3 py-1 text-[11px] font-semibold text-brand-secondary">
-                    Mon – Sat
+                  <span className="hidden sm:inline-block rounded-md border border-brand-border bg-white px-3 py-1 text-[11px] font-semibold text-brand-secondary">
+                    {CLINIC_INFO.timings.days}
                   </span>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <motion.a
                     whileHover={prefersReducedMotion ? undefined : { y: -1 }}
@@ -255,7 +256,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
               </motion.div>
 
               {/* Google Maps Integration */}
-              <div className="overflow-hidden rounded-3xl border border-brand-border bg-brand-light">
+              <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-light">
                 <div className="flex items-center justify-between border-b border-brand-border bg-white px-5 py-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-brand-secondary">
                     Panchavati Colony, Manikonda
@@ -290,17 +291,17 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.55, delay: 0.08 }}
-                className="rounded-3xl border border-brand-border bg-white p-7 sm:p-9"
+                className="rounded-xl border border-brand-border bg-white p-7 sm:p-9"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
                   Appointment Enquiry
                 </p>
                 <h3 className="mt-2 font-heading text-2xl font-bold tracking-tight text-brand-secondary">
-                  Request Your Preferred Slot
+                  Book Your Visit via WhatsApp
                 </h3>
                 <p className="mt-2 mb-6 text-sm text-brand-muted">
-                  Share your details and preferred service. Our clinic team will reach out to
-                  confirm your visit timing.
+                  Fill in your preferred service and date below to send an instant appointment
+                  enquiry to our clinic desk.
                 </p>
 
                 <AppointmentForm />
@@ -310,10 +311,12 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
         </div>
       </section>
 
-      {/* 11. FOOTER */}
-      <footer ref={footerRef} className="relative overflow-hidden bg-brand-secondary text-white pt-20 pb-12">
+      {/* FOOTER */}
+      <footer
+        ref={footerRef}
+        className="relative overflow-hidden bg-brand-secondary text-white pt-20 pb-24 md:pb-12"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Oversized Animated Footer Typography + Subtle ECG Waveform */}
           <div className="border-b border-white/15 pb-14">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-primary">
@@ -339,7 +342,6 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
             </h2>
           </div>
 
-          {/* Footer Columns */}
           <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-4 space-y-5">
               <PulseLogo light />
@@ -399,7 +401,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
 
             <div className="lg:col-span-3 space-y-4">
               <h3 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
-                Contact Details
+                Contact &amp; Connect
               </h3>
               <address className="not-italic text-sm leading-relaxed text-white/80">
                 {CLINIC_INFO.addressLines.map((line) => (
@@ -417,7 +419,7 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
                   <span>{CLINIC_INFO.phoneDisplay}</span>
                 </a>
               </div>
-              <div className="pt-1 flex flex-wrap gap-3">
+              <div className="pt-1 flex flex-wrap gap-2.5">
                 <a
                   href={CLINIC_INFO.whatsappHref}
                   target="_blank"
@@ -425,7 +427,16 @@ export function TimingsLocationFooter({ onBookClick }: TimingsLocationFooterProp
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-brand-primary hover:text-brand-primary"
                 >
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>WhatsApp Enquiry</span>
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={CLINIC_INFO.mapsSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-brand-primary hover:text-brand-primary"
+                >
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Google Maps</span>
                 </a>
               </div>
             </div>

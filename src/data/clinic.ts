@@ -20,6 +20,8 @@ export const CLINIC_INFO = {
     "Plot No. 48, Ramalayam Road, Road No. 10, Panchavati Colony, Manikonda, Hyderabad – 500089",
   mapsDirectionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Plot+No.+48+Ramalayam+Road+Road+No.+10+Panchavati+Colony+Manikonda+Hyderabad+500089",
+  mapsSearchUrl:
+    "https://www.google.com/maps/search/?api=1&query=Pulse+Family+Clinic+Plot+No.+48+Ramalayam+Road+Manikonda+Hyderabad+500089",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Panchavati%20Colony%20Manikonda%20Hyderabad%20500089&t=&z=15&ie=UTF8&iwloc=&output=embed",
   timings: {

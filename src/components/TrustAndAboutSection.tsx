@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Stethoscope, HeartHandshake, FlaskConical, Pill } from "lucide-react";
+import { Stethoscope, HeartHandshake, FlaskConical, Pill, ArrowRight } from "lucide-react";
 import { TRUST_HIGHLIGHTS } from "@/data/clinic";
 import { AboutCircularGraphic } from "./ClinicGraphics";
 
@@ -30,9 +30,9 @@ export function TrustAndAboutSection() {
         if (aboutImgWrapRef.current && aboutRef.current) {
           gsap.fromTo(
             aboutImgWrapRef.current,
-            { clipPath: "inset(10% 0% 10% 0% round 2rem)", opacity: 0.85 },
+            { clipPath: "inset(10% 0% 10% 0% round 1.25rem)", opacity: 0.85 },
             {
-              clipPath: "inset(0% 0% 0% 0% round 2rem)",
+              clipPath: "inset(0% 0% 0% 0% round 1.25rem)",
               opacity: 1,
               duration: 1.05,
               ease: "power3.out",
@@ -66,15 +66,22 @@ export function TrustAndAboutSection() {
     return () => ctx.revert();
   }, []);
 
+  const scrollToServices = () => {
+    const el = document.querySelector("#services");
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+  };
+
   return (
     <>
-      {/* 3. TRUST HIGHLIGHTS */}
+      {/* TRUST HIGHLIGHTS */}
       <section
         aria-label="Core Healthcare Pillars"
-        className="border-y border-brand-border bg-brand-light/70 py-8 sm:py-10"
+        className="border-y border-brand-border bg-brand-light py-8 sm:py-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {TRUST_HIGHLIGHTS.map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -83,9 +90,9 @@ export function TrustAndAboutSection() {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.48, delay: prefersReducedMotion ? 0 : idx * 0.08 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                className="group flex items-start gap-4 rounded-2xl border border-brand-border bg-white px-5 py-4 transition-colors hover:border-brand-primary/50"
+                className="group flex items-start gap-4 rounded-xl border border-brand-border bg-white px-5 py-4 transition-colors hover:border-brand-primary/50"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light transition-colors group-hover:bg-brand-primary/10">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-light transition-colors group-hover:bg-brand-primary/10">
                   {TRUST_ICONS[item.id]}
                 </div>
                 <div>
@@ -102,19 +109,18 @@ export function TrustAndAboutSection() {
         </div>
       </section>
 
-      {/* 4. ABOUT SECTION */}
+      {/* ABOUT SECTION */}
       <section id="about" ref={aboutRef} className="relative overflow-hidden bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left Image Column with Circular SVG & Mask Reveal */}
+            {/* Left Image Column */}
             <div className="lg:col-span-6 order-2 lg:order-1">
               <div className="relative">
-                {/* Rotating Architectural Circular SVG behind image corner */}
                 <AboutCircularGraphic className="hidden sm:block absolute -top-12 -left-12 z-0 h-44 w-44" />
 
                 <div
                   ref={aboutImgWrapRef}
-                  className="relative z-10 aspect-[4/3] w-full overflow-hidden rounded-4xl border border-brand-border bg-brand-light"
+                  className="group relative z-10 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-light"
                 >
                   <div ref={aboutImgInnerRef} className="relative h-full w-full">
                     <Image
@@ -122,20 +128,20 @@ export function TrustAndAboutSection() {
                       alt="Clean and sunlit consultation room inside Pulse Family Clinic in Manikonda"
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover object-center"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
 
-                {/* Minimalist Decorative Floating Accent */}
+                {/* Subtle Floating Decorative Element */}
                 <motion.div
                   initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.6, delay: 0.25 }}
-                  className="hidden sm:flex absolute -bottom-5 -right-4 z-20 items-center gap-3 rounded-2xl border border-brand-border bg-white/95 px-4 py-3 backdrop-blur-md"
+                  className="hidden sm:flex absolute -bottom-5 -right-4 z-20 items-center gap-3 rounded-xl border border-brand-border bg-white/95 px-4 py-3 backdrop-blur-md"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-light text-brand-primary">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-light text-brand-primary">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path
                         d="M12 5V19M5 12H19"
@@ -157,7 +163,7 @@ export function TrustAndAboutSection() {
               </div>
             </div>
 
-            {/* Right Typography Column */}
+            {/* Right Typography & Learn More CTA */}
             <div className="lg:col-span-6 order-1 lg:order-2">
               <motion.div
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
@@ -197,6 +203,26 @@ export function TrustAndAboutSection() {
               </motion.div>
 
               <motion.div
+                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.18 }}
+                className="mt-7"
+              >
+                <button
+                  type="button"
+                  onClick={scrollToServices}
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-brand-border bg-brand-light px-6 py-3 text-sm font-semibold text-brand-secondary transition-colors hover:border-brand-primary hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                >
+                  <span>Learn More About Our Services</span>
+                  <ArrowRight
+                    className="h-4 w-4 text-brand-primary transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+              </motion.div>
+
+              <motion.div
                 initial={prefersReducedMotion ? undefined : { scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
@@ -209,7 +235,7 @@ export function TrustAndAboutSection() {
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.2 }}
+                transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.22 }}
                 className="mt-7 grid grid-cols-2 gap-6"
               >
                 <div>

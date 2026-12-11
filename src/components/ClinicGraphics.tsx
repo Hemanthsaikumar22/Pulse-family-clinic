@@ -1,60 +1,28 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 export function PulseLogo({ light = false }: { light?: boolean }) {
   return (
-    <div className="inline-flex items-center gap-3 select-none">
-      <div
-        className={`relative flex h-10 w-10 items-center justify-center rounded-xl border ${
+    <div
+      className={`inline-flex items-center select-none ${
+        light ? "rounded-xl bg-white px-4 py-2.5" : ""
+      }`}
+    >
+      <Image
+        src="/images/pulse-logo.png"
+        alt="Pulse Family Clinic"
+        width={220}
+        height={82}
+        priority={!light}
+        className={
           light
-            ? "border-white/20 bg-white/10"
-            : "border-brand-primary/20 bg-brand-light"
-        }`}
-      >
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 28 28"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <rect
-            x="2"
-            y="2"
-            width="24"
-            height="24"
-            rx="7"
-            stroke={light ? "#FFFFFF" : "#214184"}
-            strokeWidth="1.75"
-          />
-          <path
-            d="M5.5 14.5H9.5L11.8 9.5L14.5 19.5L17 12.2L19 14.5H22.5"
-            stroke="#00B2C6"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-      <div className="flex flex-col leading-none">
-        <span
-          className={`font-heading text-[17px] font-bold tracking-tight ${
-            light ? "text-white" : "text-brand-secondary"
-          }`}
-        >
-          Pulse
-        </span>
-        <span
-          className={`mt-0.5 text-[11px] font-medium uppercase tracking-[0.18em] ${
-            light ? "text-brand-light/80" : "text-brand-muted"
-          }`}
-        >
-          Family Clinic
-        </span>
-      </div>
+            ? "h-10 w-auto object-contain"
+            : "h-10 sm:h-11 w-auto object-contain"
+        }
+      />
     </div>
   );
 }

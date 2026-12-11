@@ -13,13 +13,41 @@ interface NavbarProps {
 export function Navbar({ onBookClick }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = NAV_LINKS.map((l) => l.href.replace("#", ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -32,6 +60,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
+    setActiveSection(href);
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
@@ -40,10 +69,10 @@ export function Navbar({ onBookClick }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-md border-b border-brand-border py-3"
-          : "bg-white/75 backdrop-blur-sm border-b border-transparent py-4"
+          ? "bg-white/95 backdrop-blur-md border-b border-brand-border py-3"
+          : "bg-transparent border-b border-transparent py-4 sm:py-5"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -54,28 +83,42 @@ export function Navbar({ onBookClick }: NavbarProps) {
             handleNavClick("#home");
           }}
           aria-label="Pulse Family Clinic home"
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-xl"
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg"
         >
           <PulseLogo />
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation with Active Indicator */}
         <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
           <ul className="flex items-center gap-7">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className="text-sm font-medium text-brand-text/80 transition-colors hover:text-brand-primary focus:outline-none focus-visible:text-brand-primary"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.href;
+              return (
+                <li key={item.href} className="relative py-1">
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
+                    className={`text-sm font-medium transition-colors focus:outline-none focus-visible:text-brand-primary ${
+                      isActive
+                        ? "text-brand-secondary font-semibold"
+                        : "text-brand-text/75 hover:text-brand-primary"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-brand-primary"
+                    />
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <div className="h-5 w-px bg-brand-border" aria-hidden="true" />
@@ -97,7 +140,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
           <a
             href={CLINIC_INFO.phoneHref}
             aria-label="Call Pulse Family Clinic"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-brand-light text-brand-secondary transition-colors hover:border-brand-primary hover:text-brand-primary"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white/90 text-brand-secondary transition-colors hover:border-brand-primary hover:text-brand-primary"
           >
             <Phone className="h-4 w-4" />
           </a>
@@ -107,7 +150,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white text-brand-text transition-colors hover:border-brand-primary"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white/90 text-brand-text transition-colors hover:border-brand-primary"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -122,29 +165,38 @@ export function Navbar({ onBookClick }: NavbarProps) {
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, height: "auto" }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
             className="overflow-hidden border-t border-brand-border bg-white lg:hidden"
           >
-            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-4">
+            <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-4">
               <ul className="space-y-1">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick(item.href);
-                      }}
-                      className="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-brand-text transition-colors hover:bg-brand-light hover:text-brand-secondary"
-                    >
-                      <span>{item.label}</span>
-                      <span className="text-xs text-brand-primary">→</span>
-                    </a>
-                  </li>
-                ))}
+                {NAV_LINKS.map((item) => {
+                  const isActive = activeSection === item.href;
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavClick(item.href);
+                        }}
+                        className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium transition-colors ${
+                          isActive
+                            ? "bg-brand-light text-brand-secondary font-semibold"
+                            : "text-brand-text hover:bg-brand-light/70"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span className="text-xs text-brand-primary">
+                          {isActive ? "●" : "→"}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
 
-              <div className="pt-2 border-t border-brand-border flex flex-col gap-3">
+              <div className="pt-3 border-t border-brand-border flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={() => {

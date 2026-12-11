@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #00B2C6;
+  --brand-secondary: #214184;
+  --brand-bg: #FFFFFF;
+  --brand-light: #F1FAFC;
+  --brand-text: #202B38;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: rgba(0, 178, 198, 0.18);
+  color: #214184;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle architectural dot grid for editorial depth without clutter */
+.bg-clinic-grid {
+  background-image: radial-gradient(rgba(33, 65, 132, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
